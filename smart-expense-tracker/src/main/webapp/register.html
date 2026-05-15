@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Smart Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Register Page -->
+    <div class="auth-container-full">
+        <div class="container auth-container">
+            <div class="auth-grid">
+                <div class="auth-visual">
+                    <div class="brand-chip">Smart Expense Tracker</div>
+                    <h2 class="auth-welcome">Start your financial journey.</h2>
+                    <p class="auth-description">Create your account, set your budget, and take control of your spending with an intuitive dashboard.</p>
+                    <ul class="feature-list">
+                        <li>Register quickly and securely</li>
+                        <li>Set your monthly budget</li>
+                        <li>Track income and expenses</li>
+                    </ul>
+                    <div class="auth-highlight">
+                        <span>Ready to get started?</span>
+                    </div>
+                </div>
+
+                <div class="auth-card">
+                    <div class="auth-top">
+                        <h1 class="auth-title">Create Account</h1>
+                        <p class="auth-subtitle">Let's build your personalized finance dashboard.</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" placeholder="Choose a username" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="Enter your email" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Create a password" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="regFullName">Full Name</label>
+                        <input type="text" id="regFullName" placeholder="Your full name" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="regBudget">Monthly Budget</label>
+                        <input type="number" id="regBudget" placeholder="e.g. 50000" class="input-field" step="0.01">
+                    </div>
+                    <button onclick="handleRegister()" class="btn btn-primary btn-full">Register</button>
+                    <div id="registerError" class="error-message"></div>
+                    <p class="auth-link">Already have an account? <a href="index.html">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // API Base URL
+        const API_BASE = 'http://localhost:8080/api';
+
+        function handleRegister() {
+            const username = document.getElementById('regUsername').value;
+            const email = document.getElementById('regEmail').value;
+            const password = document.getElementById('regPassword').value;
+            const fullName = document.getElementById('regFullName').value;
+            const budget = parseFloat(document.getElementById('regBudget').value);
+            
+            if (!username || !email || !password || !fullName || !budget) {
+                showError('registerError', 'All fields are required');
+                return;
+            }
+            
+            const userData = {
+                username,
+                email,
+                password,
+                fullName,
+                budget
+            };
+            
+            fetch(`${API_BASE}/auth/register`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(userData)
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.data) {
+                    alert('Registration successful! Redirecting to login...');
+                    window.location.href = 'index.html';
+                } else {
+                    showError('registerError', data.message || 'Registration failed');
+                }
+            })
+            .catch(err => showError('registerError', 'Registration failed: ' + err.message));
+        }
+
+        function showError(elementId, message) {
+            const errorEl = document.getElementById(elementId);
+            errorEl.textContent = message;
+            errorEl.classList.add('show');
+            setTimeout(() => {
+                errorEl.classList.remove('show');
+            }, 5000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Expense Tracker</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="container auth-container">
+            <div class="auth-grid">
+                <div class="auth-visual">
+                    <div class="brand-chip">Smart Expense Tracker</div>
+                    <h2 class="auth-welcome">Manage your money with confidence.</h2>
+                    <p class="auth-description">Sign in to access your dashboard, track expenses, and watch your budget performance in real time.</p>
+                    <ul class="feature-list">
+                        <li>Instant financial insights</li>
+                        <li>Secure authentication</li>
+                        <li>Easy expense tracking</li>
+                    </ul>
+                    <div class="auth-highlight">
+                        <span>Login or register to begin</span>
+                    </div>
+                </div>
+
+                <div class="auth-card">
+                    <div class="auth-top">
+                        <h1 class="auth-title">Welcome Back</h1>
+                        <p class="auth-subtitle">Enter your credentials to continue.</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" placeholder="Enter your username" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" class="input-field">
+                    </div>
+                    <button onclick="login()" class="btn btn-primary btn-full">Login</button>
+                    <div id="loginError" class="error-message"></div>
+                    <p class="auth-link">New here? <a href="register.html">Create an account</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Page -->
+    <div id="registerPage" class="page">
+        <div class="container auth-container">
+            <div class="auth-grid">
+                <div class="auth-visual">
+                    <div class="brand-chip">Smart Expense Tracker</div>
+                    <h2 class="auth-welcome">Start your financial journey.</h2>
+                    <p class="auth-description">Create your account, set your budget, and take control of your spending with an intuitive dashboard.</p>
+                    <ul class="feature-list">
+                        <li>Register quickly and securely</li>
+                        <li>Set your monthly budget</li>
+                        <li>Track income and expenses</li>
+                    </ul>
+                    <div class="auth-highlight">
+                        <span>Ready to get started?</span>
+                    </div>
+                </div>
+
+                <div class="auth-card">
+                    <div class="auth-top">
+                        <h1 class="auth-title">Create Account</h1>
+                        <p class="auth-subtitle">Let’s build your personalized finance dashboard.</p>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="regUsername">Username</label>
+                        <input type="text" id="regUsername" placeholder="Choose a username" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="regEmail">Email</label>
+                        <input type="email" id="regEmail" placeholder="Enter your email" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" placeholder="Create a password" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="regFullName">Full Name</label>
+                        <input type="text" id="regFullName" placeholder="Your full name" class="input-field">
+                    </div>
+                    <div class="input-group">
+                        <label for="regBudget">Monthly Budget</label>
+                        <input type="number" id="regBudget" placeholder="e.g. 50000" class="input-field" step="0.01">
+                    </div>
+                    <button onclick="register()" class="btn btn-primary btn-full">Register</button>
+                    <div id="registerError" class="error-message"></div>
+                    <p class="auth-link">Already have an account? <a href="index.html">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <div class="navbar">
+            <div class="container">
+                <div class="navbar-brand">
+                    <h2>Smart Expense Tracker</h2>
+                </div>
+                <div class="navbar-menu">
+                    <span id="userGreeting" class="greeting"></span>
+                    <button onclick="logout()" class="btn btn-secondary">Logout</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Sidebar Navigation -->
+            <div class="sidebar">
+                <nav class="nav-menu">
+                    <a href="#" onclick="showSection('overview')" class="nav-item active">📊 Overview</a>
+                    <a href="#" onclick="showSection('add')" class="nav-item">➕ Add Transaction</a>
+                    <a href="#" onclick="showSection('transactions')" class="nav-item">💰 Transactions</a>
+                    <a href="#" onclick="showSection('analytics')" class="nav-item">📈 Analytics</a>
+                </nav>
+            </div>
+
+            <div class="main-content">
+                <!-- Overview Section -->
+                <div id="overviewSection" class="section active">
+                    <h2 class="section-title">Dashboard Overview</h2>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card income">
+                            <h3>Total Income</h3>
+                            <p class="stat-value" id="totalIncomeDisplay">₹0</p>
+                        </div>
+                        <div class="stat-card expense">
+                            <h3>Total Expense</h3>
+                            <p class="stat-value" id="totalExpenseDisplay">₹0</p>
+                        </div>
+                        <div class="stat-card balance">
+                            <h3>Balance</h3>
+                            <p class="stat-value" id="balanceDisplay">₹0</p>
+                        </div>
+                        <div class="stat-card budget">
+                            <h3>Budget Status</h3>
+                            <p class="stat-value" id="budgetPercentageDisplay">0%</p>
+                        </div>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-container">
+                            <h3>Budget Progress</h3>
+                            <canvas id="budgetChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Income vs Expense</h3>
+                            <canvas id="incomeExpenseChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Transaction Section -->
+                <div id="addSection" class="section">
+                    <h2 class="section-title">Add Transaction</h2>
+                    
+                    <div class="form-container">
+                        <div class="form-group">
+                            <label>Transaction Type</label>
+                            <select id="transactionType" class="input-field">
+                                <option value="INCOME">Income</option>
+                                <option value="EXPENSE">Expense</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="transactionCategory" class="input-field">
+                                <option value="">Select Category</option>
+                                <!-- Options will be populated dynamically -->
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Amount</label>
+                            <input type="number" id="transactionAmount" placeholder="0.00" class="input-field" step="0.01">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Description</label>
+                            <input type="text" id="transactionDescription" placeholder="Enter description" class="input-field">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="datetime-local" id="transactionDate" class="input-field">
+                        </div>
+
+                        <button onclick="addTransaction()" class="btn btn-primary">Add Transaction</button>
+                        <div id="addTransactionError" class="error-message"></div>
+                        <div id="addTransactionSuccess" class="success-message"></div>
+                    </div>
+                </div>
+
+                <!-- Transactions Section -->
+                <div id="transactionsSection" class="section">
+                    <h2 class="section-title">Transactions</h2>
+                    
+                    <div class="filter-container">
+                        <input type="text" id="searchQuery" placeholder="Search transactions..." class="input-field" style="flex: 1;">
+                        <button onclick="searchTransactions()" class="btn btn-primary">Search</button>
+                        
+                        <select id="filterMonth" class="input-field" onchange="filterByMonth()">
+                            <option value="">All Months</option>
+                        </select>
+                    </div>
+
+                    <div class="transactions-list" id="transactionsList">
+                        <!-- Transactions will be populated here -->
+                    </div>
+                </div>
+
+                <!-- Analytics Section -->
+                <div id="analyticsSection" class="section">
+                    <h2 class="section-title">Analytics</h2>
+                    
+                    <div class="analytics-filters">
+                        <select id="analyticsYear" class="input-field" onchange="updateAnalytics()">
+                            <!-- Years will be populated dynamically -->
+                        </select>
+                        <select id="analyticsMonth" class="input-field" onchange="updateAnalytics()">
+                            <option value="">All Months</option>
+                        </select>
+                    </div>
+
+                    <div class="chart-grid">
+                        <div class="chart-container">
+                            <h3>Expense by Category</h3>
+                            <canvas id="expenseCategoryChart"></canvas>
+                        </div>
+                        <div class="chart-container">
+                            <h3>Income by Category</h3>
+                            <canvas id="incomeCategoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="chart-container full-width">
+                        <h3>Monthly Trend (Expense)</h3>
+                        <canvas id="monthlyTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
